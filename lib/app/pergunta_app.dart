@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:projeto_perguntas/app/components/button.dart';
-import 'package:projeto_perguntas/app/components/question.dart';
+import 'package:projeto_perguntas/app/components/finish.dart';
 import 'package:projeto_perguntas/app/components/questionario.dart';
 
 class PerguntaAppState extends State<PerguntaApp> {
@@ -38,7 +38,7 @@ class PerguntaAppState extends State<PerguntaApp> {
     {
       "texto": "What is your favorite programming language?",
       "resposta": [
-        {"texto": "C#", "nota": 9},
+        {"texto": "C#", "nota": 10},
         {"texto": "Python", "nota": 2},
         {"texto": "Javascript", "nota": 7},
         {"texto": "PHP", "nota": 8},
@@ -88,31 +88,7 @@ class PerguntaAppState extends State<PerguntaApp> {
       home: Scaffold(
         body: SafeArea(
           child: showFinal
-              ? Center(
-                  child: Column(
-                    children: [
-                      Center(
-                        child: Column(
-                          children: [
-                            Question(question: "Congratulations!"),
-                            Text("Score: $score"),
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsetsGeometry.directional(
-                          start: 10,
-                          end: 10,
-                        ),
-                        child: AppButton(
-                          label: "Back to start",
-                          onPressed: reset,
-                          backgroundColor: Colors.red,
-                        ),
-                      ),
-                    ],
-                  ),
-                )
+              ? Finish(score: score, reset: reset)
               : Questionario(
                   perguntaSelecionada: perguntaSelecionada,
                   perguntas: perguntas,
